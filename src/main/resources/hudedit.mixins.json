@@ -1,0 +1,22 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.hudedit.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CameraMixin",
+    "MouseHandlerMixin",
+    "EntityMixin",
+    "OptionInstanceAccessor",
+    "EntityRenderDispatcherMixin",
+    "ParticleEngineMixin",
+    "CameraPhotoMixin",
+    "LevelWeatherMixin",
+    "AbstractContainerScreenAccessor",
+    "SkyRendererMixin",
+    "LevelRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -1,0 +1,91 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+	id 'checkstyle'
+	id 'com.diffplug.spotless' version "${spotless_version}"
+}
+
+repositories {
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/'
+		content { includeGroup 'com.terraformersmc' }
+	}
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Mod Menu is optional at run time: it is only needed to compile the config-screen entrypoint
+	modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	// unit tests only touch the classes that do not need Minecraft (Setting, ColorRule, Codec, config migration, bundle filter)
+	testImplementation "com.google.code.gson:gson:2.13.2"
+	testImplementation platform("org.junit:junit-bom:5.11.4")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+test {
+	useJUnitPlatform()
+}
+
+// Style: advisory, never fails the build. ./gradlew spotlessApply fixes whitespace and unused imports, ./gradlew checkstyleMain lists the rest.
+spotless {
+	enforceCheck = false
+	java {
+		target 'src/*/java/**/*.java'
+		removeUnusedImports()
+		trimTrailingWhitespace()
+		endWithNewline()
+	}
+	format 'misc', {
+		target '*.md', '*.gradle', '*.properties', '.gitignore', '.editorconfig'
+		trimTrailingWhitespace()
+		endWithNewline()
+	}
+}
+
+checkstyle {
+	toolVersion = '10.21.4'
+	configFile = file('config/checkstyle/checkstyle.xml')
+	ignoreFailures = true
+	maxWarnings = Integer.MAX_VALUE
+}
+tasks.withType(Checkstyle).configureEach {
+	reports { html.required = true; xml.required = false }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+jar {
+	inputs.property "archivesName", project.base.archivesName
+	from("LICENSE") {
+		rename { "${it}_${inputs.properties.archivesName}" }
+	}
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}

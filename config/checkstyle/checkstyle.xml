@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN" "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!-- Light rules that match how this code base is already written (tabs, one-line ifs). Advisory only. -->
+<module name="Checker">
+	<property name="severity" value="warning"/>
+	<module name="FileTabCharacter">
+		<property name="eachLine" value="false"/>
+		<property name="severity" value="ignore"/>
+	</module>
+	<module name="NewlineAtEndOfFile"/>
+	<module name="RegexpSingleline">
+		<property name="format" value="[ \t]+$"/>
+		<property name="message" value="Trailing whitespace"/>
+	</module>
+	<module name="TreeWalker">
+		<module name="UnusedImports"/>
+		<module name="RedundantImport"/>
+		<module name="AvoidStarImport"/>
+		<module name="EmptyCatchBlock">
+			<property name="commentFormat" value=".+"/>
+		</module>
+		<module name="EmptyStatement"/>
+		<module name="EqualsHashCode"/>
+		<module name="StringLiteralEquality"/>
+		<module name="ModifierOrder"/>
+		<module name="UpperEll"/>
+		<module name="ArrayTypeStyle"/>
+		<module name="OneTopLevelClass"/>
+	</module>
+</module>

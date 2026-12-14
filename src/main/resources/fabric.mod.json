@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "hudedit",
+  "version": "${version}",
+  "name": "Nexo Mod",
+  "description": "Nexo Mod: client-side HUD editor, PvP tools, FPS optimizer and utility suite.",
+  "authors": [
+    "Nexus (Nexoria)"
+  ],
+  "license": "MIT",
+  "icon": "assets/hudedit/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.hudedit.HudEditClient"
+    ],
+    "modmenu": [
+      "dev.hudedit.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "hudedit.mixins.json"
+  ],
+  "custom": {
+    "modmenu": {
+      "badges": [
+        "client"
+      ]
+    }
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

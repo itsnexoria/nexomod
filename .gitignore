@@ -1,0 +1,26 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+*.class
+.vscode/
+
+# Local secrets and runtime files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.log
+*.tmp
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+target/
