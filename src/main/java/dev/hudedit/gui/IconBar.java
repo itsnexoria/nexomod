@@ -6,7 +6,6 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 import dev.hudedit.core.Draw;
-import dev.hudedit.core.Icons;
 import dev.hudedit.core.Theme;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
