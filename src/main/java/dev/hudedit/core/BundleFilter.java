@@ -2,6 +2,7 @@ package dev.hudedit.core;
 
 import java.util.Set;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 /** Which parts of a settings bundle to import, and the filtering that goes with it. No Minecraft classes in here so it can be unit tested. */
@@ -47,8 +48,8 @@ public final class BundleFilter {
 				for (int i = 1; i <= 8; i++) {
 					String k = "macro" + i;
 					if (!m.has(k)) continue;
-					if (!m.get(k).getAsString().isEmpty()) n++;
-					m.remove(k);
+					JsonElement v = m.remove(k);
+					if (v != null && v.isJsonPrimitive() && !v.getAsString().isEmpty()) n++;
 				}
 			}
 		} catch (Exception ignored) {

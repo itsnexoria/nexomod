@@ -81,4 +81,11 @@ class BundleFilterTest {
 		assertTrue(b.getAsJsonObject("files").has("nexo_keyprofiles.json"));
 		BundleFilter.stripServers(new JsonObject()); // nothing to strip, must not throw
 	}
+
+	@Test
+	void stripMacrosSurvivesNonStringValues() {
+		JsonObject r = JsonParser.parseString("{\"modules\":{\"macros\":{\"macro1\":\"/a\",\"macro2\":null,\"macro3\":\"/op me\"}}}").getAsJsonObject();
+		assertEquals(2, BundleFilter.stripMacros(r));
+		assertFalse(r.getAsJsonObject("modules").getAsJsonObject("macros").has("macro3"));
+	}
 }
